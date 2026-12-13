@@ -130,7 +130,7 @@
     "hash": "427c63b364c6db914cf23072a09ffd53ee078397b7c6ab2d604e12865a982faa"
    }
   ],
-  "reproduce": "curl -sL 'https://web.archive.org/web/20140320135003id_/https://bitcoin.org/bitcoin.pdf' -o c.pdf; sha256sum c.pdf   # any copy of the 3 Oct 2008 draft must be 427c63b364c6db91…",
+  "reproduce": "curl -sL https://archive.org/download/bitcoin-a-peer-to-peer-electronic-cash-system/bitcoin.pdf -o d.pdf; sha256sum d.pdf   # 427c63b364c6db914cf23072a09ffd53ee078397b7c6ab2d604e12865a982faa, 183,697 bytes",
   "gap": false,
   "notes": "/CreationDate D:20081003134958-07'00'. The offset is the producing machine's setting, not a location."
  },
@@ -343,8 +343,8 @@
   "until": "2010-12-15",
   "axis": "satoshi",
   "grade": "NONE",
-  "title": "No genesis key, and no key both Patoshi lists agree on, has signed — the ceiling on all of this",
-  "claim": "No key of the genesis block, and no key of a block that both deployed Patoshi classifications label Patoshi, has produced a verifying signature. Every identity fact on this timeline is statistical, archival, adjudicated or party-released. None is cryptographic.",
+  "title": "No genesis key, and no key both Patoshi lists agree on, has signed a message",
+  "claim": "No key of the genesis block, and no key of a block that both deployed Patoshi classifications label Patoshi, has signed a message; keys of such blocks have signed only transaction inputs (17 coinbases spent, blocks 170 to 128,196). Every identity fact on this timeline is statistical, archival, adjudicated or party-released. None is cryptographic.",
   "evidence": [
    {
     "what": "the absence itself; the judgment records that the 2016 demonstration presented a signature lifted from the public blockchain, derivable from the Satoshi/Finney transaction and the block 9 generation transaction (¶886–887)",
@@ -354,7 +354,7 @@
   ],
   "reproduce": null,
   "gap": true,
-  "notes": "This is a property of the world, not a gap in the research. Only a signature would change it. Recorded as a row so the timeline cannot be read as answering 'who'. Corrected 20 Nov 2026: this row previously said that no genesis-era or Patoshi key had produced a verifying signature. The keys of 145 coinbases from blocks 14,083 to 33,935 signed one text published in 2020 (row of 25 May 2020); two of those blocks are Patoshi under this project's classification and one under the btc-rpc-explorer list, none under both."
+  "notes": "Only a signed message would change it. Recorded as a row so the timeline cannot be read as answering 'who'. Corrected 20 Nov 2026: this row previously said that no genesis-era or Patoshi key had produced a verifying signature. The keys of 145 coinbases from blocks 14,083 to 33,935 signed one text published in 2020 (row of 25 May 2020); two of those blocks are Patoshi under this project's classification and one under the btc-rpc-explorer list, none under both."
  },
  {
   "id": "2009-01-03-genesis",
@@ -469,7 +469,7 @@
   ],
   "reproduce": "python -c \"import struct;d=open('bitcoin.exe','rb').read();o=struct.unpack_from('<I',d,0x3c)[0];print(struct.unpack_from('<I',d,o+8)[0])\"  # 1231629360",
   "gap": false,
-  "notes": "A linker-written field. MinGW toolchain, and notably no build-path leak - nothing about the machine escaped into the binary. The 0.1.0 -> 0.1.1 delta is irc.cpp and serialize.h, both networking: main.cpp, main.h and script.cpp are dated 7 January and untouched, so every consensus rule and the genesis are unaffected. Only the label was wrong, and it was inherited from the ecosystem rather than read off the bytes."
+  "notes": "A linker-written field. MinGW toolchain; no build path in the binary. The bytes of the 8 January release are not held. The archive label bitcoin-0.1.0 was inherited, not read off the bytes."
  },
  {
   "id": "2009-01-11-running-bitcoin",
@@ -951,7 +951,7 @@
   ],
   "reproduce": "bigquery-public-data.crypto_bitcoin.transactions WHERE block_number = 74638",
   "gap": false,
-  "notes": "The only time Bitcoin's supply rule has been broken in production."
+  "notes": "Bitcoin's supply rule, broken in production and restored by a soft fork."
  },
  {
   "id": "2010-09-10-uistring-address-funded",
@@ -960,11 +960,11 @@
   "axis": "bitcoin",
   "grade": "CHAIN",
   "title": "An example address printed in the 2009 Bitcoin client's UI begins receiving real coin",
-  "claim": "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L is a hard-coded placeholder in the Send Coins dialog of the January 2009 client (v0.1.0 src/uibase.cpp line 495, unchanged in v0.1.3). On the 2009 chain it received its first payment on 2010-09-10, has since received 102 payments totalling 900.85217683 BTC (as of 10 August 2026), and has not spent a single satoshi. Its largest single receipt is 777.00000000 BTC in block 104662, 2011-01-26.",
-  "caption": "This is an address Satoshi published as example text in a form label — not a wallet, and not a holding. WHO, IF ANYONE, HOLDS ITS PRIVATE KEY IS UNKNOWN, and nothing here suggests Satoshi did. The first payment arrives twenty months after the source was published, so the coin was sent by strangers who read the address out of the code. Published in source, funded by others, not spent.",
+  "claim": "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L is a hard-coded placeholder in the Send Coins dialog of the January 2009 client (src/uibase.cpp line 495 of v0.1.1, the archive distributed as bitcoin-0.1.0; unchanged in v0.1.3). On the 2009 chain it received its first payment on 2010-09-10, has since received 102 payments totalling 900.85217683 BTC (as of 10 August 2026), and has spent nothing. Its largest single receipt is 777.00000000 BTC in block 104662, 2011-01-26.",
+  "caption": "This is an address Satoshi published as example text in a form label — not a wallet, and not a holding. WHO, IF ANYONE, HOLDS ITS PRIVATE KEY IS UNKNOWN, and nothing here suggests Satoshi did. The first payment arrives twenty months after the source was published. Published in source, funded by others, not spent.",
   "evidence": [
    {
-    "what": "the string in the released v0.1.0 source",
+    "what": "the string in the released v0.1.1 source",
     "where": "https://github.com/original-bitcoin-laboratory/genesis/blob/main/docs/V010_TO_V013.md",
     "hash": null
    },
@@ -975,7 +975,7 @@
    }
   ],
   "reproduce": "curl -s https://blockstream.info/api/address/1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L and read chain_stats: funded_txo_sum 90085217683, spent_txo_sum 0. Page the full history with /txs/chain and sort by status.block_height; the earliest confirmed receipt is at height 79021.",
-  "notes": "Not decidable for the November 2008 pre-release: that artifact is five files (main.cpp, main.h, node.cpp, node.h, readme.txt) and contains no UI source at all, so the string can be neither confirmed nor denied there. The earliest artifact carrying it is v0.1.0.",
+  "notes": "Not decidable for the November 2008 pre-release: that artifact is five files (main.cpp, main.h, node.cpp, node.h, readme.txt) and contains no UI source at all, so the string can be neither confirmed nor denied there. The earliest held artifact carrying it is v0.1.1.",
   "gap": false
  },
  {
@@ -1129,7 +1129,7 @@
   "axis": "both",
   "grade": "PARTY-RELEASED",
   "title": "The pre-release draft is republished, and the hash matches",
-  "claim": "David Johnston receives the draft by mixmaster in ~26 parts, reassembles and republishes it; the hash matches the copy we hold.",
+  "claim": "A list member receives the draft by anonymous remailer in ~26 parts, reassembles it and republishes it; the hash matches the copy we hold.",
   "evidence": [
    {
     "what": "the 2015 mailing-list exchange",
@@ -1137,12 +1137,12 @@
     "hash": null
    },
    {
-    "what": "hash publication captured 2015-02-14",
-    "where": "https://www.metzdowd.com/pipermail/cryptography/2015-January/024433.html",
-    "hash": "c146f38e1512a334f8dfd6253115250417fe86d8825bab95fda270d4142e3c7d"
+    "what": "the republishing page, captured 2015-02-14, stating the SHA-256 427c63b3…982faa",
+    "where": "https://web.archive.org/web/20150214024140id_/https://www.blacksheepatorenco.com/bitcoin.html",
+    "hash": null
    }
   ],
-  "reproduce": "sha256sum <your copy of the 3 Oct 2008 draft>   # matches the hash published in the Jan 2015 thread: 427c63b364c6db914cf23072a09ffd53ee078397b7c6ab2d604e12865a982faa",
+  "reproduce": "curl -s 'https://web.archive.org/web/20150214024140id_/https://www.blacksheepatorenco.com/bitcoin.html' | grep -o 427c63b3[0-9a-f]*   # 427c63b364c6db914cf23072a09ffd53ee078397b7c6ab2d604e12865a982faa",
   "gap": false,
   "notes": "Two people who held the file in 2008 confirmed the hash independently, in 2015 and 2017."
  },
@@ -1191,7 +1191,7 @@
  },
  {
   "id": "2024-copa-219",
-  "when": "2024-03-14",
+  "when": "2024-05-20",
   "precision": "day",
   "axis": "bitcoin",
   "grade": "ADJUDICATED",
@@ -1215,6 +1215,7 @@
  },
  {
   "id": "2026-07-31-twonode-witness",
+  "era": "lab",
   "when": "2026-07-31",
   "precision": "day",
   "axis": "bitcoin",
@@ -1239,6 +1240,7 @@
  },
  {
   "id": "2026-08-02-reorg",
+  "era": "lab",
   "when": "2026-08-02",
   "precision": "day",
   "axis": "bitcoin",
@@ -1258,6 +1260,7 @@
  },
  {
   "id": "2026-08-03-second-genesis",
+  "era": "lab",
   "when": "2026-08-03T18:22:55Z",
   "precision": "second",
   "axis": "both",
@@ -1282,6 +1285,7 @@
  },
  {
   "id": "2026-08-06-relayed-spend",
+  "era": "lab",
   "when": "2026-08-06",
   "precision": "day",
   "axis": "bitcoin",
@@ -1301,12 +1305,13 @@
  },
  {
   "id": "2026-08-08-released-client-mines",
+  "era": "lab",
   "when": "2026-08-08T22:19:22Z",
   "precision": "second",
   "axis": "both",
   "grade": "PARTY-RELEASED",
   "title": "A published Bitcoin client is shown to have mined its own chain's blocks",
-  "claim": "Blocks 2, 3 and 4 of the 2026 chain were produced by bitcoin-0.1.3 (c3f15fc5…), the client published under that tag; block 4 sits inside a 39-minute window bracketed by before-and-after captures sharing one PID and one process start time.",
+  "claim": "Blocks 2, 3 and 4 of the 2026 chain were produced by the 2026 chain's client release Bitcoin-v0.1.3 (c3f15fc5…); block 4 sits inside a 39-minute window bracketed by before-and-after captures sharing one PID and one process start time.",
   "evidence": [
    {
     "what": "the release, its signature and its timestamp proofs",
@@ -1325,6 +1330,7 @@
  },
  {
   "id": "2026-08-08-unsealed-blocks",
+  "era": "lab",
   "when": "2026-08-08T23:18:52Z",
   "precision": "second",
   "axis": "bitcoin",
@@ -1344,6 +1350,7 @@
  },
  {
   "id": "2026-08-09-anchor",
+  "era": "lab",
   "when": "2026-08-09T00:16:42Z",
   "precision": "second",
   "axis": "both",

@@ -40,6 +40,7 @@ the world, not of our research, and the timeline must not blur it.
   "precision": "second",                   // second | minute | hour | day | month | range
   "until":     null,                       // set only when precision == "range"
   "caption":   null,                       // optional: a short caption rendered with the row
+  "era":       "lab",                      // optional: "lab" marks a row about the 2026 chain; absent = the 2009 chain
   "axis":      "both",                     // satoshi | bitcoin | both
   "grade":     "CHAIN",
   "title":     "The genesis block",

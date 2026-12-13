@@ -75,12 +75,12 @@ def judge_heights(by_h, heights):
         print(f"  {why}")
         print(f"  coinbase: {rec['value']/SAT:.0f} BTC   status: {dormancy(rec)}")
         if v == "PATOSHI" and rec["spent"] == "1":
-            print(f"  NOTE: a *confirmed-Patoshi* coinbase that WAS spent -- rare and historic "
-                  f"(e.g. block 9 -> Hal Finney, block 170). Genuine Satoshi movement.")
+            print(f"  NOTE: a *confirmed-Patoshi* coinbase that WAS spent -- rare "
+                  f"(e.g. block 9, spent in block 170). Movement of a Patoshi-pattern coin, not a signed message.")
         if v == "PATOSHI" and rec["spent"] == "0":
-            print(f"  If this ever moves, it would be the first Satoshi-cluster spend in 15+ years.")
+            print(f"  Unspent. The latest spend in patoshi_awakenings.csv is in block 862,084 (2024).")
         if v == "NOT PATOSHI":
-            print(f"  A headline calling this 'Satoshi' is wrong: the fingerprint says ordinary miner.")
+            print(f"  The pattern does not match Patoshi: the fingerprint is an ordinary miner's.")
     print("-" * 72)
 
 

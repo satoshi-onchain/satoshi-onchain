@@ -78,7 +78,7 @@ events.sort(key=lambda e: (str(e["when"]), e["id"]))
 gaps = sum(1 for e in events if e["gap"])
 by_grade = collections.Counter(e["grade"] for e in events)
 by_axis = collections.Counter(e["axis"] for e in events)
-print(f"  {len(events)-gaps} verified, {gaps} gap rows")
+print(f"  {len(events)-gaps} held, {gaps} gap rows")
 print(f"  grades: {dict(by_grade)}")
 print(f"  axes:   {dict(by_axis)}")
 
@@ -113,15 +113,14 @@ ERA_NOTE = '''<div class="eradiv" id="era-2026">
   chain. <b>It is not a fork of the chain above and shares no history, no balances and no units
   with it.</b> The chain is experimental and its coins have no value: nothing is sold, offered,
   priced or traded.</p>
-  <p><b>The rows are graded by the same table, and it does not flatter them.</b> Five of the seven are
+  <p><b>The rows are graded by the same table.</b> Five of the seven are
   <span class="g g-PARTY-RELEASED">PARTY-RELEASED</span> &mdash; our own record of our own runs, the
   same grade this timeline gives Satoshi&rsquo;s own releases. Exactly one reaches
   <span class="g g-CHAIN">CHAIN</span>, and it earns that on the 2009 chain rather than on ours. One
   is marked <b>NOT HELD</b> against us.</p>
   <p><b>This page does not rank the two chains or say which one &ldquo;is&rdquo; Bitcoin</b>; it
-  compares only the evidence each leaves behind, and that comparison runs in an unexpected
-  direction: no key of the genesis block or of a block both deployed Patoshi classifications label has
-  signed anything, while every artifact below is hashed, timestamped and anchored. <b>The 2026 pair is not offered as a rival. It
+  compares only the evidence each leaves behind: no key of the genesis block or of a block both deployed
+  Patoshi classifications label has signed a message, while every artifact below is hashed, timestamped and anchored. <b>The 2026 pair is not offered as a rival. It
   is a control &mdash; what a fully documented origin looks like, which is what makes the gaps above
   measurable.</b></p>
 </div>'''
@@ -144,7 +143,7 @@ ERA_TIP = {
 
 _era_marked = False
 for e in events:
-    era = "lab" if e["when"] >= "2026" else "origin"
+    era = "lab" if e.get("era") == "lab" else "origin"
     if era == "lab" and not _era_marked:
         rows.append(ERA_NOTE)
         _era_marked = True
@@ -192,7 +191,7 @@ CORPUS_MEASURED = False
 CORPUS_LINE = ("It is curated rather than a bulk export: a row appears here only once it has an "
                "evidence grade and a source anyone can check.")
 
-N_LAB = sum(1 for e in events if e["when"] >= "2026")
+N_LAB = sum(1 for e in events if e.get("era") == "lab")
 built = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 doc = f'''<!doctype html>
 <html lang="en">
@@ -297,8 +296,8 @@ Applying the same standard to ourselves that we apply to everyone else — liter
   </div>
   <div class="grp">
     <button class="era" data-era="all" aria-pressed="true">Both eras</button>
-    <button class="era" data-era="origin" aria-pressed="false">2008&ndash;2024</button>
-    <button class="era" data-era="lab" aria-pressed="false">2026</button>
+    <button class="era" data-era="origin" aria-pressed="false">2009 pair</button>
+    <button class="era" data-era="lab" aria-pressed="false">2026 pair</button>
   </div>
   <div class="grp">
     <label><input type="checkbox" id="gapsOnly"> gaps only</label>
@@ -318,11 +317,12 @@ Applying the same standard to ourselves that we apply to everyone else — liter
 <b>ARCHIVE-POS</b> — position in an archive, independently bracketed.
 <b>CAPTURE</b> — a third-party crawl with its own clock.
 <b>SELF</b> — Satoshi's own unsigned assertion; trivially fakeable.
-<br><br><b>No row on this timeline identifies a person.</b> No key of the genesis block, and no key of a
-block both deployed Patoshi classifications label, has produced a verifying signature. The one row that rests
+<b>NONE</b> — no source holds the event; the row records an absence.
+<br><br><b>No row on this timeline identifies Satoshi.</b> No key of the genesis block, and no key of a
+block both deployed Patoshi classifications label, has signed a message; keys of such blocks have signed only
+transaction inputs (17 coinbases spent, blocks 170 to 128,196). The one row that rests
 on signatures (25 May 2020) shows that the keys of 145 early coinbases were held when the signatures were made, no later than
 25 May 2020, not by whom.
-That is a fact about the world, not a gap in the research.
 <br><i>Corrected 20 Nov 2026:</i> this note previously read &ldquo;Nothing here is cryptographic. No genesis-era or
 Patoshi key has produced a verifying signature&rdquo;.
 <br><br>Generated {built} from <code>events.json</code>. The page is a function of that file.
@@ -358,7 +358,7 @@ function apply(){{
     el.style.display=ok?"":"none"; if(ok)n++;
   }});
   var g=0; all.forEach(function(el){{if(el.style.display!=="none"&&el.dataset.gap==="true")g++;}});
-  document.getElementById("count").textContent=n+" events shown — "+(n-g)+" verified, "+g+" not held";
+  document.getElementById("count").textContent=n+" events shown — "+(n-g)+" held, "+g+" not held";
   var d=document.getElementById("era-2026");
   if(d) d.style.display=(era==="all" && !gapsOnly && !chainOnly)?"":"none";
 }}
