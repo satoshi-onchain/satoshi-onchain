@@ -27,9 +27,9 @@ kind of artifact, and gets the same discipline.**
 | `SELF` | Satoshi's own unsigned assertion — a `Date:` header, a profile field | trivially |
 | `NONE` | asserted, no independent support | — |
 
-**No grade above `ADJUDICATED` implies identity.** Nothing here is `[cryptographic]`, because **no
-genesis-era or Patoshi key has produced a verifying signature.** That ceiling is a property of
-the world, not of our research, and the timeline must not blur it.
+**No grade above `ADJUDICATED` implies identity.** No row identifies Satoshi, because **no key of the
+genesis block, and no key of a block that both deployed Patoshi classifications label Patoshi, has signed a
+message**; keys of such blocks have signed only transaction inputs. The timeline must not blur that ceiling.
 
 ## Fields
 

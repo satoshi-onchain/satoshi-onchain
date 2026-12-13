@@ -20,10 +20,10 @@ The honest epistemics up front — three tiers, and we do not blur them:
 | **C. Attested spend** | Block 170 — first payment, 10 BTC to `04ae1a62…` (Hal Finney), spending block 9's Patoshi coinbase; block 9's 50 BTC was then spent down through block 183 (`spend_chain.py`, `EXCAVATION.md` §9). | **On-chain certain**: block 9's coinbase was spent across 5 payments to 5 distinct new keys, reusing the block-9 key as change, leaving 18 BTC unspent to date. "It was Satoshi" rests on tier B. |
 
 **The line we do not cross.** No key of the genesis block, and no key of a block that both deployed
-Patoshi classifications label Patoshi, has produced a verifying signature. Only such a signature would
-upgrade Tier B from *attributable* to *proven*. Every public "I am Satoshi" claim (including the one
-rejected in *COPA v Wright* [2024] EWHC 1198 (Ch), ¶7.2) fails exactly this test. The ≈1.13M BTC staying
-largely silent since 2009 is itself the strongest ongoing statement.
+Patoshi classifications label Patoshi, has signed a message; keys of such blocks have signed only
+transaction inputs (17 coinbases spent, blocks 170 to 128,196). Only a signed message would
+upgrade Tier B from *attributable* to *proven*. No public "I am Satoshi" claim has met this test, including
+the one rejected in *COPA v Wright* [2024] EWHC 1198 (Ch), ¶7.2.
 
 *Corrected 20 Nov 2026.* This paragraph previously said that no genesis-era or Patoshi key had produced a
 verifying signature, and that "the keys have not spoken". A text published on 25 May 2020 carries
